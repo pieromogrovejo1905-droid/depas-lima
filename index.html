@@ -2,6 +2,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap">
 <style>
+[hidden]{display:none!important}
 /* Herramienta de búsqueda: barra de filtros fija arriba, grilla de fichas de alquiler debajo */
 :root{
   --bg:#f3f5f4;--card:#ffffff;--ink:#17201d;--muted:#5d6a65;--line:#dde3e0;
@@ -250,7 +251,7 @@ if(![0,1,2].includes(F.zone))F.zone=0;zones();stats();chips();toggles();render()
 
 (async()=>{
   db=window.claude?await window.claude.use("db"):null;
-  if(!db){saveMode="local";try{Object.assign(notes,JSON.parse(localStorage.getItem("dep1dc-notas")||"{}"))}catch(e){}render();setStatus("Aquí tus notas se guardan solo en este dispositivo.",true);return}
+  if(!db){saveMode="local";try{Object.assign(notes,JSON.parse(localStorage.getItem("dep1dc-notas")||"{}"))}catch(e){}render();setStatus("Marca los que te interesan y escribe tus notas: se guardan en este dispositivo.");return}
   const t=setTimeout(()=>setStatus("Todavía no puedo cargar tus notas. Puedes seguir usando la página.",true),10000);
   let first=true;
   db.collection("avisos").onSnapshot(snap=>{
