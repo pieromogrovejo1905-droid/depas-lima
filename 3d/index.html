@@ -170,7 +170,7 @@ const SRC={Urbania:"Urbania",Adondevivir:"Adondevivir",Properati:"Properati",Inf
 const MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
 function card(x){
   const st=(notes[x.k]||{}).estado||"";
-  const dist=x.dist==="San Isidro"?"En San Isidro":x.si!=null?(x.si<1?`A ${Math.round(x.si*1000/50)*50} m de San Isidro`:`A ${x.si.toFixed(1)} km de San Isidro`):x.dist;
+  const dist=x.dist;
   const links=[[x.src,x.url],...Object.entries(x.also||{})].map(([s,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">Ver en ${SRC[s]||s}</a>`).join("");
   const stLbl={interesa:["Me interesa","var(--star-soft)","var(--star)"],visitado:["Visitado","var(--seen-soft)","var(--seen)"],descartado:["Descartado","var(--bad-soft)","var(--bad)"]}[st];
   return `<article class="card st-${st}" data-k="${x.k}">
